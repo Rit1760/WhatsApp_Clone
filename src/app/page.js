@@ -1,66 +1,76 @@
-import Image from "next/image";
-import styles from "./page.module.css";
 
+"use client";
+
+import "../Styles/Home.css";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <div className="main1_Home">
+        <div className="row1_Home">
+
+          <div className="col1_Home">
+          <Swiper
+            modules={[Autoplay]}
+            slidesPerView={1}
+            loop={true}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+            }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+              <SwiperSlide>
+                <video
+                  src="/Videos/Vid1.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="videoSlide"
+                />
+              </SwiperSlide>
+
+              <SwiperSlide>
+                <video
+                  src="/Videos/vid2.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="videoSlide"
+                />
+              </SwiperSlide>
+
+              <SwiperSlide>
+                <video
+                  src="/Videos/vid3.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="videoSlide"
+                />
+              </SwiperSlide>
+            </Swiper>
+          </div>
+          <div className="col2_Home">
+            <div className="loginCard">
+              <h2>Welcome Ritik</h2>
+              <form>
+                <label>Email</label>
+                <input type="text" placeholder="Enter your email" />
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password" />
+                <button type="submit">Login</button>
+                <a href="/SignUp">Sign Up</a>
+              </form>
+            </div>
+          </div>
+
         </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

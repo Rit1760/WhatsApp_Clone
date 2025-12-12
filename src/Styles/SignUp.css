@@ -1,0 +1,140 @@
+@font-face {
+  font-family: 'ElmsSans';
+  src: url('/Fonts/Elms_Sans/static/ElmsSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+.main1_SignUp {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.bgVideo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  filter: brightness(0.5);
+  z-index: 1;
+}
+
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(3px);
+  z-index: 2;
+}
+
+.container1_SignUp {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.col1_SignUp {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.signupCard {
+  width: 380px;
+  padding: 35px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+
+  transform: perspective(900px) rotateY(-7deg);
+  transition: 0.4s ease;
+}
+
+.signupCard:hover {
+  transform: perspective(900px) rotateY(0deg);
+}
+
+
+.signupCard h2 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+    font-family: 'ElmsSans' , sans-serif;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+    font-family: 'ElmsSans' , sans-serif;
+}
+
+label {
+  color: #e6e6e6;
+  font-size: 14px;
+    font-family: 'ElmsSans' , sans-serif;
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  outline: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 15px;
+    font-family: 'ElmsSans' , sans-serif;
+}
+
+input::placeholder {
+  color: #ddd;
+}
+
+
+button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #00e6b8;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+    font-family: 'ElmsSans' , sans-serif;
+}
+
+button:hover {
+  background: #00ffc4;
+  transform: translateY(-2px);
+}
+
+
+.signinLink {
+  text-align: center;
+  color: #ddd;
+  margin-top: 10px;
+}
+
+.signinLink a {
+  color: #00e6b8;
+  text-decoration: none;
+    font-family: 'ElmsSans' , sans-serif;
+}
