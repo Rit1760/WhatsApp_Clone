@@ -57,19 +57,20 @@
 
 
 "use client";
-import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import "../../Styles/Dashboard.css";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
 
 export default function Dashboard() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
+   const [loading, setLoading] = useState(true);
 
-  // Real-time messages from Firebase
   useEffect(() => {
     const q = query(collection(db, "messages"), orderBy("time", "asc"));
-
     const unsub = onSnapshot(q, (snapshot) => {
       setMessages(snapshot.docs.map((doc) => doc.data()));
     });
@@ -89,6 +90,40 @@ export default function Dashboard() {
 
     await response.json();
   };
+
+
+    const router = useRouter();
+  const [name, setName] = useState("");
+
+  // useEffect(() => {
+  //   const isLoggedIn = localStorage.getItem("isLoggedIn");
+  //   const user = JSON.parse(localStorage.getItem("user"));
+
+  //   if (isLoggedIn !== "true") {
+  //     router.push("/signin");
+  //   } else {
+  //     setName(user?.name);
+  //   }
+  // }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (isLoggedIn !== "true") {
+      router.replace("/signin"); 
+    } else {
+      setName(user?.name);
+      setLoading(false);
+    }
+  }, []);
+
+  if (loading) return null;
+
+
+
   return (
     <div className="main1_Dashboard">
       <div className="chat_container">
